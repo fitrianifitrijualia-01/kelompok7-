@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Speed Typer</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #1e293b;
+      transition: background 0.2s ease;
+      overflow: hidden;
+    }
+
+    .container {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 500px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      margin-top: 0;
+      color: #0f172a;
+    }
+
+    .word {
+      font-size: 40px;
+      font-weight: bold;
+      color: #2563eb;
+      margin: 25px 0;
+    }
+
+    input {
+      width: 100%;
+      padding: 15px;
+      font-size: 18px;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #2563eb;
+    }
+
+    .score {
+      margin-top: 20px;
+      font-size: 22px;
+      font-weight: bold;
+      color: #0f172a;
+    }
+
+    .green-flash {
+      background: #22c55e !important;
+    }
+
+    .shake {
+      animation: shake 0.3s;
+    }
+
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      20% { transform: translateX(-10px); }
+      40% { transform: translateX(10px); }
+      60% { transform: translateX(-8px); }
+      80% { transform: translateX(8px); }
+      100% { transform: translateX(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="gameBox">
+    <h1>The Speed Typer</h1>
+    <p>Ketik kata di bawah ini secepat mungkin!</p>
+
+    <div class="word" id="word">Loading...</div>
+
+    <input type="text" id="input" placeholder="Ketik di sini..." autofocus />
+
+    <div class="score">Skor: <span id="score">0</span></div>
+  </div>
+
+  <script>
+    const words = [
+      "komputer",
+      "keyboard",
+      "internet",
+      "sekolah",
+      "program",
+      "javascript",
+      "belajar",
+      "monitor",
+      "mouse",
+      "teknologi",
+      "website",
+      "coding",
+      "aplikasi",
+      "laptop",
+      "database"
+    ];
+
+    const wordEl = document.getElementById("word");
+    const inputEl = document.getElementById("input");
+    const scoreEl = document.getElementById("score");
+    const body = document.body;
+    const gameBox = document.getElementById("gameBox");
+
+    let currentWord = "";
+    let score = 0;
+
+    function randomWord() {
+      return words[Math.floor(Math.random() * words.length)];
+    }
+
+    function showWord() {
+      currentWord = randomWord();
+      wordEl.textContent = currentWord;
+    }
+
+    function flashGreen() {
+      body.classList.add("green-flash");
+
+      setTimeout(() => {
+        body.classList.remove("green-flash");
+      }, 200);
+    }
+
+    function shakeScreen() {
+      gameBox.classList.add("shake");
+
+      setTimeout(() => {
+        gameBox.classList.remove("shake");
+      }, 300);
+    }
+
+    inputEl.addEventListener("keydown", function(event) {
+      if (event.key === "Enter") {
+        const typed = inputEl.value.trim();
+
+        if (typed.toLowerCase() === currentWord.toLowerCase()) {
+          score++;
+          scoreEl.textContent = score;
+          flashGreen();
+          showWord();
+        } else {
+          shakeScreen();
+        }
+
+        inputEl.value = "";
+      }
+    });
+
+    showWord();
+  </script>
+</body>
+</html>
